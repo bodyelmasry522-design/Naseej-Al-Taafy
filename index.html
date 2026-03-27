@@ -1,106 +1,121 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Naseej Al Taafy</title>
 
 <style>
-body {font-family: Tahoma, Arial; margin:0; background:#f4f7f6;}
-.header {text-align:center; padding:30px; background:white;}
-.header img {width:150px;}
-.header h1 {color:#0b3c5d;}
-.header p {color:#2a9d8f; font-weight:bold;}
-
-.services, .reviews {padding:20px; text-align:center;}
-.service-box, .review-box {
- background:white; margin:10px auto; padding:15px;
- border-radius:10px; max-width:300px;
- box-shadow:0 0 10px rgba(0,0,0,0.08);
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f5f5f5;
+  text-align: center;
 }
 
-.booking {background:white; padding:20px; margin:20px; border-radius:10px; text-align:center;}
-
-input, select, textarea {
- width:90%; padding:10px; margin:8px 0;
- border-radius:5px; border:1px solid #ccc;
+/* HEADER */
+.header {
+  background: linear-gradient(to right, #0f9b8e, #1fc8db);
+  color: white;
+  padding: 40px 20px;
 }
 
-button {
- background:#2a9d8f; color:white; border:none;
- padding:12px; width:95%; border-radius:5px;
- font-size:16px; cursor:pointer;
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: white;
+  color: #0f9b8e;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* SERVICES */
+.services {
+  padding: 30px;
+}
+
+.service-box {
+  background: white;
+  margin: 10px auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ddd;
+}
+
+/* REVIEWS */
+.review-box {
+  background: white;
+  margin: 15px auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 10px;
+}
+
+/* CONTACT */
+#contact {
+  background: #0f9b8e;
+  color: white;
+  padding: 30px;
 }
 
 .whatsapp {
- position:fixed; bottom:15px; left:15px;
- background:green; color:white;
- padding:12px 15px; border-radius:50px;
- text-decoration:none;
+  display: inline-block;
+  margin-top: 10px;
+  background: green;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
 }
 </style>
+
 </head>
 
 <body>
 
+<!-- HEADER -->
 <div class="header">
-    <img src="logo.png">
-    <h1>Naseej Al Taafy</h1>
-    <p>نسيج التعافي الطبي<br>Hijama • Massage • Chiropractic</p>
+  <h1>💆‍♂️ Naseej Al Taafy</h1>
+  <p>مركز العلاج الطبيعي والحجامة</p>
+  <a href="#contact" class="btn">احجز الآن</a>
 </div>
 
+<!-- SERVICES -->
 <div class="services">
-    <div class="service-box">🔴 الحجامة الطبية</div>
-    <div class="service-box">💆‍♂️ التدليك العلاجي</div>
-    <div class="service-box">🦴 تقويم العمود الفقري</div>
+  <h2>خدماتنا</h2>
+
+  <div class="service-box">🔥 الحجامة الطبية</div>
+  <div class="service-box">💆‍♂️ المساج العلاجي</div>
+  <div class="service-box">🦴 العلاج الطبيعي</div>
 </div>
 
+<!-- REVIEWS -->
 <div class="reviews">
-    <h2>آراء العملاء</h2>
+  <h2>آراء العملاء</h2>
 
-    <div class="review-box">
-        ⭐⭐⭐⭐⭐
-        <p>خدمة ممتازة جدًا وحسيت بفرق كبير</p>
-        <h4>- أحمد</h4>
-    </div>
+  <div class="review-box">
+    ⭐⭐⭐⭐⭐
+    <p>خدمة ممتازة جدًا 👌</p>
+  </div>
 
-    <div class="review-box">
-        ⭐⭐⭐⭐⭐
-        <p>مكان محترم ونظيف جدًا</p>
-        <h4>- محمود</h4>
-    </div>
+  <div class="review-box">
+    ⭐⭐⭐⭐⭐
+    <p>ناس محترمة جدًا والتعامل راقي</p>
+  </div>
 </div>
 
-<div class="booking">
-    <h2>احجز الآن</h2>
+<!-- CONTACT -->
+<div id="contact">
+  <h2>تواصل معنا</h2>
 
-    <input type="text" id="name" placeholder="الاسم">
-    <select id="service">
-        <option>اختر الخدمة</option>
-        <option>حجامة</option>
-        <option>تدليك</option>
-        <option>كايرو براكتيك</option>
-    </select>
+  <p>📞 01227751304</p>
+  <p>📍 الاسكندرية</p>
 
-    <textarea id="notes" placeholder="ملاحظات"></textarea>
-
-    <button onclick="send()">تأكيد الحجز</button>
+  <a href="https://wa.me/201227751304" class="whatsapp">تواصل واتساب</a>
 </div>
-
-<a class="whatsapp" href="https://wa.me/201227751304" target="_blank">واتساب</a>
-
-<script>
-function send(){
- var name=document.getElementById("name").value;
- var service=document.getElementById("service").value;
- var notes=document.getElementById("notes").value;
-
- var url="https://wa.me/201227751304?text="
- +"حجز جديد:%0Aالاسم: "+name+"%0Aالخدمة: "+service+"%0Aملاحظات: "+notes;
-
- window.open(url,"_blank");
-}
-</script>
 
 </body>
 </html>
