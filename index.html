@@ -3,119 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naseej Al Taafy</title>
+<title>Naseej Al Taafy | حجامة ومساج في الإسكندرية</title>
+
+<meta name="description" content="أفضل مركز حجامة ومساج وعلاج طبيعي في الإسكندرية. احجز الآن مع Naseej Al Taafy">
+<meta name="keywords" content="حجامة في الإسكندرية, مساج, علاج طبيعي">
 
 <style>
-body {
-  font-family: Arial;
-  margin: 0;
-  background: #f5f5f5;
-  text-align: center;
-}
-
-/* HEADER */
-.header {
-  background: linear-gradient(to right, #0f9b8e, #1fc8db);
-  color: white;
-  padding: 40px 20px;
-}
-
-.btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 20px;
-  background: white;
-  color: #0f9b8e;
-  border-radius: 20px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* SERVICES */
-.services {
-  padding: 30px;
-}
-
-.service-box {
-  background: white;
-  margin: 10px auto;
-  padding: 20px;
-  width: 80%;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #ddd;
-}
-
-/* REVIEWS */
-.review-box {
-  background: white;
-  margin: 15px auto;
-  padding: 20px;
-  width: 80%;
-  border-radius: 10px;
-}
-
-/* CONTACT */
-#contact {
-  background: #0f9b8e;
-  color: white;
-  padding: 30px;
-}
-
-.whatsapp {
-  display: inline-block;
-  margin-top: 10px;
-  background: green;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 20px;
-  text-decoration: none;
-}
+body {font-family: Arial; margin:0; background:#eef5f4; direction:rtl;}
+.navbar {background:#0a7c74; color:white; padding:15px; text-align:center;}
+.header {background:linear-gradient(to right,#0a7c74,#1fbba6); color:white; padding:60px; text-align:center;}
+.services, .booking, .reviews {padding:30px; text-align:center;}
+.box {background:white; margin:10px auto; padding:15px; width:85%; border-radius:10px;}
+button {background:#0a7c74; color:white; padding:10px; border:none; border-radius:20px;}
+.whatsapp {background:#25D366; color:white; padding:10px 20px; border-radius:20px; text-decoration:none;}
+.call {background:#007bff; color:white; padding:10px 20px; border-radius:20px; text-decoration:none;}
 </style>
-
 </head>
 
 <body>
 
-<!-- HEADER -->
+<div class="navbar">Naseej Al Taafy</div>
+
 <div class="header">
-  <h1>💆‍♂️ Naseej Al Taafy</h1>
-  <p>مركز العلاج الطبيعي والحجامة</p>
-  <a href="#contact" class="btn">احجز الآن</a>
+<h1>أفضل مركز حجامة ومساج في الإسكندرية</h1>
+<p>حجامة • مساج • علاج طبيعي</p>
 </div>
 
-<!-- SERVICES -->
 <div class="services">
-  <h2>خدماتنا</h2>
-
-  <div class="service-box">🔥 الحجامة الطبية</div>
-  <div class="service-box">💆‍♂️ المساج العلاجي</div>
-  <div class="service-box">🦴 العلاج الطبيعي</div>
+<h2>خدماتنا</h2>
+<div class="box">الحجامة الطبية</div>
+<div class="box">المساج العلاجي</div>
+<div class="box">العلاج الطبيعي</div>
 </div>
 
-<!-- REVIEWS -->
 <div class="reviews">
-  <h2>آراء العملاء</h2>
+<h2>آراء العملاء</h2>
+<div id="reviewsList"></div>
 
-  <div class="review-box">
-    ⭐⭐⭐⭐⭐
-    <p>خدمة ممتازة جدًا 👌</p>
-  </div>
-
-  <div class="review-box">
-    ⭐⭐⭐⭐⭐
-    <p>ناس محترمة جدًا والتعامل راقي</p>
-  </div>
+<input type="text" id="reviewName" placeholder="اسمك">
+<textarea id="reviewText" placeholder="اكتب تقييمك"></textarea>
+<button onclick="addReview()">إضافة تقييم</button>
 </div>
 
-<!-- CONTACT -->
-<div id="contact">
-  <h2>تواصل معنا</h2>
-
-  <p>📞 01227751304</p>
-  <p>📍 الاسكندرية</p>
-
-  <a href="https://wa.me/201227751304" class="whatsapp">تواصل واتساب</a>
+<div class="booking">
+<h2>احجز الآن</h2>
+<form onsubmit="send(event)">
+<input type="text" id="name" placeholder="الاسم" required>
+<input type="tel" id="phone" placeholder="رقم الهاتف" required>
+<input type="date" id="date" required>
+<input type="time" id="time" required>
+<button type="submit">تأكيد الحجز</button>
+</form>
 </div>
+
+<div style="text-align:center; padding:20px;">
+<a href="https://wa.me/201227751304" class="whatsapp">واتساب</a>
+<a href="tel:01227751304" class="call">اتصال مباشر</a>
+</div>
+
+<script>
+function send(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let date=document.getElementById("date").value;
+let time=document.getElementById("time").value;
+
+let msg=`حجز:%0A${name}%0A${phone}%0A${date}%0A${time}`;
+window.open("https://wa.me/201227751304?text="+msg);
+}
+
+function addReview(){
+let n=document.getElementById("reviewName").value;
+let t=document.getElementById("reviewText").value;
+if(!n||!t) return;
+document.getElementById("reviewsList").innerHTML+=`<div class='box'>⭐️⭐️⭐️⭐️⭐️<p>${t}</p><b>${n}</b></div>`;
+}
+</script>
 
 </body>
 </html>
