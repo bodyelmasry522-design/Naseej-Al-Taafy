@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naseej Al Taafy</title>
+
+<style>
+body {font-family: Tahoma, Arial; margin:0; background:#f4f7f6;}
+.header {text-align:center; padding:30px; background:white;}
+.header img {width:150px;}
+.header h1 {color:#0b3c5d;}
+.header p {color:#2a9d8f; font-weight:bold;}
+
+.services, .reviews {padding:20px; text-align:center;}
+.service-box, .review-box {
+ background:white; margin:10px auto; padding:15px;
+ border-radius:10px; max-width:300px;
+ box-shadow:0 0 10px rgba(0,0,0,0.08);
+}
+
+.booking {background:white; padding:20px; margin:20px; border-radius:10px; text-align:center;}
+
+input, select, textarea {
+ width:90%; padding:10px; margin:8px 0;
+ border-radius:5px; border:1px solid #ccc;
+}
+
+button {
+ background:#2a9d8f; color:white; border:none;
+ padding:12px; width:95%; border-radius:5px;
+ font-size:16px; cursor:pointer;
+}
+
+.whatsapp {
+ position:fixed; bottom:15px; left:15px;
+ background:green; color:white;
+ padding:12px 15px; border-radius:50px;
+ text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="logo.png">
+    <h1>Naseej Al Taafy</h1>
+    <p>نسيج التعافي الطبي<br>Hijama • Massage • Chiropractic</p>
+</div>
+
+<div class="services">
+    <div class="service-box">🔴 الحجامة الطبية</div>
+    <div class="service-box">💆‍♂️ التدليك العلاجي</div>
+    <div class="service-box">🦴 تقويم العمود الفقري</div>
+</div>
+
+<div class="reviews">
+    <h2>آراء العملاء</h2>
+
+    <div class="review-box">
+        ⭐⭐⭐⭐⭐
+        <p>خدمة ممتازة جدًا وحسيت بفرق كبير</p>
+        <h4>- أحمد</h4>
+    </div>
+
+    <div class="review-box">
+        ⭐⭐⭐⭐⭐
+        <p>مكان محترم ونظيف جدًا</p>
+        <h4>- محمود</h4>
+    </div>
+</div>
+
+<div class="booking">
+    <h2>احجز الآن</h2>
+
+    <input type="text" id="name" placeholder="الاسم">
+    <select id="service">
+        <option>اختر الخدمة</option>
+        <option>حجامة</option>
+        <option>تدليك</option>
+        <option>كايرو براكتيك</option>
+    </select>
+
+    <textarea id="notes" placeholder="ملاحظات"></textarea>
+
+    <button onclick="send()">تأكيد الحجز</button>
+</div>
+
+<a class="whatsapp" href="https://wa.me/201227751304" target="_blank">واتساب</a>
+
+<script>
+function send(){
+ var name=document.getElementById("name").value;
+ var service=document.getElementById("service").value;
+ var notes=document.getElementById("notes").value;
+
+ var url="https://wa.me/201227751304?text="
+ +"حجز جديد:%0Aالاسم: "+name+"%0Aالخدمة: "+service+"%0Aملاحظات: "+notes;
+
+ window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
